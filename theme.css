@@ -1,0 +1,139 @@
+/* =========================
+   Base: resets + shared stuff
+   ========================= */
+
+:root {
+  /* spacing / radius (theme-agnostic) */
+  --app-radius-lg: 1rem;
+  --app-radius-md: 0.75rem;
+  --app-radius-sm: 0.5rem;
+
+    --app-font-scale: 1;
+}
+
+/* apply global font scaling */
+html {
+  font-size: calc(16px * var(--app-font-scale));
+}
+
+
+/* =========================
+   LIGHT THEME
+   ========================= */
+:root[data-theme="light"] {
+  /* semantic colors */
+  --app-bg: #f4f4f7;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f3f4f6;
+  --app-border-subtle: #e5e7eb;
+
+  --app-text-main: #111827;
+  --app-text-muted: #6b7280;
+
+  --app-accent: #2563eb;
+  --app-accent-soft: #dbeafe;
+
+  /* wire into Bootstrap tokens */
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text-main);
+  --bs-card-bg: var(--app-surface);
+  --bs-border-color: var(--app-border-subtle);
+  --bs-secondary-bg: var(--app-surface-subtle);
+  --bs-tertiary-bg: #e5e7eb;
+  --bs-link-color: var(--app-accent);
+}
+
+/* =========================
+   DARK THEME
+   ========================= */
+:root[data-theme="dark"] {
+  --app-bg: #050816;
+  --app-surface: #111827;
+  --app-surface-subtle: #0b1120;
+  --app-border-subtle: #1f2937;
+
+  --app-text-main: #e5e7eb;
+  --app-text-muted: #9ca3af;
+
+  --app-accent: #38bdf8;
+  --app-accent-soft: #0f172a;
+
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text-main);
+  --bs-card-bg: var(--app-surface);
+  --bs-border-color: var(--app-border-subtle);
+  --bs-secondary-bg: var(--app-surface-subtle);
+  --bs-tertiary-bg: #020617;
+  --bs-link-color: var(--app-accent);
+}
+
+/* =========================
+   PURPLE ACCENT VARIANT (dark)
+   ========================= */
+:root[data-theme="dark-purple"] {
+  --app-bg: #050013;
+  --app-surface: #12061f;
+  --app-surface-subtle: #090015;
+  --app-border-subtle: #2d1b4c;
+
+  --app-text-main: #e5e7eb;
+  --app-text-muted: #a78bfa;
+
+  --app-accent: #a855f7;
+  --app-accent-soft: #3b0764;
+
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text-main);
+  --bs-card-bg: var(--app-surface);
+  --bs-border-color: var(--app-border-subtle);
+  --bs-secondary-bg: var(--app-surface-subtle);
+  --bs-tertiary-bg: #1e1033;
+  --bs-link-color: var(--app-accent);
+}
+
+/* =========================
+   Global element styling
+   ========================= */
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text-main);
+}
+
+/* Your helper “card” look */
+.card.helper-card {
+  border-radius: var(--app-radius-lg);
+  background-color: var(--bs-card-bg);
+  border: 1px solid var(--bs-border-color);
+}
+
+/* Make subtle sections respect theme */
+.bg-body-secondary {
+  background-color: var(--bs-secondary-bg) !important;
+}
+
+/* Muted text overrides to avoid weird contrast in dark mode */
+.text-body-secondary {
+  color: var(--app-text-muted) !important;
+}
+
+/* Accent */
+.btn-accent {
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+  color: #0b1120;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.1);
+}
+
+/* Optional: small tweaks for tables in dark */
+.table {
+  border-color: var(--bs-border-color);
+}
+
+.table tbody tr td,
+.table thead tr th {
+  border-color: var(--bs-border-color);
+}

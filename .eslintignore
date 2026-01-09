@@ -1,0 +1,14 @@
+**/*.css
+**/*.ico
+**/*.png 
+**/*.svg 
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.txt
+node_modules
+dist
+build
+.vite
+coverage
+*.config.js

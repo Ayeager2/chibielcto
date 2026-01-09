@@ -1,0 +1,39 @@
+.resistor-body {
+  width: 260px;
+  height: 60px;
+  background: #d8c39f;
+  border-radius: 15px;
+  margin: 20px auto;
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.3);
+  border: 2px solid #b89c6d;
+}
+
+.resistor-body::before,
+.resistor-body::after {
+  content: "";
+  width: 40px;
+  height: 10px;
+  background: #aaa;
+  position: absolute;
+  top: 25px;
+}
+
+.resistor-body::before {
+  left: -40px;
+}
+
+.resistor-body::after {
+  right: -40px;
+}
+
+.resistor-band {
+  width: 12px;
+  height: 60px;
+  border-radius: 2px;
+  border: 1px solid #222;
+  opacity: 0.9;
+}
