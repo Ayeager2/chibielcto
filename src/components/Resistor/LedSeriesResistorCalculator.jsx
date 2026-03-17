@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import '@/Styles/led-graphic.css';
-
-import {
-    COLOR_HEX,
-    formatOhms,
-    formatPower,
-    formatCurrent,
-    ohmsTo4BandColors,
-    findNearestE12,
-} from '../Utils/resistorUtils';
+import { COLOR_HEX, findNearestE12, formatCurrent, formatOhms, formatPower, ohmsTo4BandColors } from '@/Utils/resistorUtils';
 
 export default function LedSeriesResistorCalculator() {
     const [vs, setVs] = useState(5); // Supply voltage (V)

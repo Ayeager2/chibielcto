@@ -1,5 +1,3 @@
-// src/utils/resistorUtils.js
-
 // ===== Base mappings =====
 
 // Digit → color name
@@ -184,4 +182,10 @@ export function ohmsTo4BandColors(ohms) {
     if (!band1Color || !band2Color || !multiplierColor) { return null; }
 
     return [band1Color, band2Color, multiplierColor, toleranceColor];
+}
+
+export function formatVolts(v) {
+    if (!Number.isFinite(v)) { return "-"; }
+
+    return v.toFixed(3).replace(/\.000$/, "") + " V";
 }

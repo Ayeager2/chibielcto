@@ -1,20 +1,21 @@
 // src/App.jsx
+
 import { useState } from "react";
-import { ThemeProvider } from "@/Theme/ThemeProvider";
-
-import MainNavbar from "@/Layout/MainNavbar";
-import ToolSidebar from "@/Layout/ToolSidebar";
-
-import ResistorCalculator from "@/Resistor/ResistorCalculator";
-import LedSeriesResistorCalculator from "@/Resistor/LedSeriesResistorCalculator";
-import SeriesParallelResistorHelper from "@/Resistor/SeriesParallelResistorHelper";
-import VoltageDividerVisualizer from "@/VoltageDividerVisualizer/VoltageDividerVisualizer";
-import OhmsLawWheel from "@/OhmsLawWheel/OhmsLawWheel";
-import RCExplorer from "@/RCExplorer/RCExplorer";
-import BenchChecklist from "@/BenchChecklist/BenchChecklist";
-import DiodeLedHelper from "@/DiodeLedHelper/DiodeLedHelper";
-import TransistorPinoutHelper from "@/TransistorPinoutHelper/TransistorPinoutHelper";
-import PlaceholderTool from "./Common/PlaceholderTool";
+import ThermalHelper from "./components/Bench/ThermalHelper";
+import BenchChecklist from "./components/BenchChecklist/BenchChecklist";
+import PlaceholderTool from "./components/Common/PlaceholderTool";
+import DiodeLedHelper from "./components/DiodeLedHelper/DiodeLedHelper";
+import OhmsLawWheel from "./components/OhmsLawWheel/OhmsLawWheel";
+import RCExplorer from "./components/RCExplorer/RCExplorer";
+import LedSeriesResistorCalculator from "./components/Resistor/LedSeriesResistorCalculator";
+import ResistorCalculator from "./components/Resistor/ResistorCalculator";
+import SeriesParallelResistorHelper from "./components/Resistor/SeriesParallelResistorHelper";
+import TransistorPinoutHelper from "./components/TransistorPinoutHelper/TransistorPinoutHelper";
+import VoltageDividerVisualizer from "./components/VoltageDividerVisualizer/VoltageDividerVisualizer";
+import { ThemeProvider } from "./Theme/ThemeProvider";
+import MainNavbar from "./components/Layout/MainNavbar";
+import ToolSidebar from "./components/Layout/ToolSidebar";
+import LogicLevelHelper from "./components/Bench/LogicLevelHelper";
 
 function renderTool(activeTool) {
     switch (activeTool) {
@@ -38,7 +39,7 @@ function renderTool(activeTool) {
         case "transistorPinout":
             return <TransistorPinoutHelper />;
         case "logicLevel":
-            return <PlaceholderTool label="Logic Level Converter Helper" />;
+            return <LogicLevelHelper />;
 
         case "decouplingPlanner":
             return <PlaceholderTool label="Decoupling Capacitor Planner" />;
@@ -50,7 +51,7 @@ function renderTool(activeTool) {
             return <PlaceholderTool label="Switch Debounce Helper" />;
 
         case "thermalChecklist":
-            return <PlaceholderTool label="“What's Getting Hot?” Thermal Helper" />;
+            return <ThermalHelper />;
         case "continuityMap":
             return <PlaceholderTool label="Continuity Map Helper" />;
         case "railTree":

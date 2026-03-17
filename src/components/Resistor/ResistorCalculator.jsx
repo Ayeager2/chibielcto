@@ -1,11 +1,6 @@
 import { useMemo, useState } from 'react';
 import '@/Styles/resistor.css';
-
-import {
-    DIGIT_COLOR_OPTIONS as digitColors,
-    MULTIPLIER_COLOR_OPTIONS as multiplierColors,
-    TOLERANCE_COLOR_OPTIONS as toleranceColors,
-} from '../Utils/resistorUtils';
+import { DIGIT_COLOR_OPTIONS, MULTIPLIER_COLOR_OPTIONS, TOLERANCE_COLOR_OPTIONS } from '@/Utils/resistorUtils';
 
 export default function ResistorCalculator() {
     const [bandCount, setBandCount] = useState(4);
@@ -25,10 +20,10 @@ export default function ResistorCalculator() {
         if (bandCount === 4) {
             if (!b1 || !b2 || !b3 || !b4) { return null; }
 
-            const d1 = digitColors.find((c) => c.name === b1)?.value;
-            const d2 = digitColors.find((c) => c.name === b2)?.value;
-            const mult = multiplierColors.find((c) => c.name === b3)?.value;
-            const tol = toleranceColors.find((c) => c.name === b4)?.value;
+            const d1 = DIGIT_COLOR_OPTIONS.find((c) => c.name === b1)?.value;
+            const d2 = DIGIT_COLOR_OPTIONS.find((c) => c.name === b2)?.value;
+            const mult = MULTIPLIER_COLOR_OPTIONS.find((c) => c.name === b3)?.value;
+            const tol = TOLERANCE_COLOR_OPTIONS.find((c) => c.name === b4)?.value;
             const base = (d1 * 10 + d2) * mult;
             return { base, tol };
         }
@@ -36,11 +31,11 @@ export default function ResistorCalculator() {
         if (bandCount === 5) {
             if (!b1 || !b2 || !b3 || !b4 || !b5) { return null; }
 
-            const d1 = digitColors.find((c) => c.name === b1)?.value;
-            const d2 = digitColors.find((c) => c.name === b2)?.value;
-            const d3 = digitColors.find((c) => c.name === b3)?.value;
-            const mult = multiplierColors.find((c) => c.name === b4)?.value;
-            const tol = toleranceColors.find((c) => c.name === b5)?.value;
+            const d1 = DIGIT_COLOR_OPTIONS.find((c) => c.name === b1)?.value;
+            const d2 = DIGIT_COLOR_OPTIONS.find((c) => c.name === b2)?.value;
+            const d3 = DIGIT_COLOR_OPTIONS.find((c) => c.name === b3)?.value;
+            const mult = MULTIPLIER_COLOR_OPTIONS.find((c) => c.name === b4)?.value;
+            const tol = TOLERANCE_COLOR_OPTIONS.find((c) => c.name === b5)?.value;
             const base = (d1 * 100 + d2 * 10 + d3) * mult;
             return { base, tol };
         }
@@ -81,10 +76,10 @@ export default function ResistorCalculator() {
                     >
                         <option value="">Choose...</option>
                         {(type === 'digit'
-                            ? digitColors
+                            ? DIGIT_COLOR_OPTIONS
                             : type === 'multiplier'
-                                ? multiplierColors
-                                : toleranceColors)
+                                ? MULTIPLIER_COLOR_OPTIONS
+                                : TOLERANCE_COLOR_OPTIONS)
                             .map((c) => (
                                 <option key={c.name} value={c.name}>
                                     {c.label}

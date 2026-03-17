@@ -1,5 +1,5 @@
+import { formatOhms } from "@/Utils/resistorUtils";
 import { useMemo, useState } from "react";
-import { formatOhms } from "../Utils/resistorUtils";
 
 export default function SeriesParallelResistorHelper() {
     const [mode, setMode] = useState("series"); // 'series' | 'parallel'

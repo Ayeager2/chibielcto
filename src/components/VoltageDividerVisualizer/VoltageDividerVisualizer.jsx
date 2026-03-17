@@ -1,5 +1,5 @@
+import { formatOhms } from "@/Utils/resistorUtils";
 import { useMemo, useState } from "react";
-import { formatOhms } from "../Utils/resistorUtils";
 
 function formatVolts(v) {
     if (!Number.isFinite(v)) { return "-"; }

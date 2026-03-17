@@ -45,3 +45,34 @@ RLC ringing / step response visualizer
 PWM → RC low-pass output visualizer
 
 Simple gain/response helper for op-amp filters
+🔮 Tier 7 – (Optional Future Expansion)
+
+If you ever want to go further:
+
+16. Power Path / Protection Helper
+
+Reverse polarity protection options
+
+Ideal diode vs Schottky
+
+Fuse / polyfuse selection
+
+17. I/O Protection Helper
+
+ESD diode placement
+
+Series resistors for GPIO
+
+Clamp diode logic
+
+18. “Why Isn’t My MCU Booting?” Wizard
+
+Power
+
+Reset
+
+Clock
+
+Boot pins
+
+Programming interface
